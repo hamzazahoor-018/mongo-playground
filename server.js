@@ -1,20 +1,26 @@
 require("dotenv").config();
 
-const express = require("express");
+const app =
+require("./src/app");
 
+const connectDB =
+require("./src/config/db");
 
-const app = express();
+async function startServer() {
 
-app.use(express.json());
+  await connectDB();
 
-app.get("/", (req, res) => {
+  app.listen(
+    process.env.PORT,
+    () => {
 
-  res.json({
-    message: "Mongo playground running"
-  });
+      console.log(
+        "Server running"
+      );
 
-});
+    }
+  );
 
-app.listen(3000, () => {
-  console.log("Server running");
-});
+}
+
+startServer();
